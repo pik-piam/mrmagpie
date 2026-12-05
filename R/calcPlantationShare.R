@@ -15,6 +15,7 @@ calcPlantationShare <- function() {
   landIni <- calcOutput("LanduseInitialisation", nclasses = "seven", aggregate = FALSE, cellular = TRUE,
                         cells = "lpjcell", input_magpie = TRUE)[, 1995, ]
   plantShare <- calcOutput("PlantedForest", aggregate = FALSE)
+  stopifnot(length(plantShare) == nregions(plantShare))
   cellCountry <- getItems(landIni, dim = "iso", full = TRUE)
   share <- as.vector(plantShare)[match(cellCountry, getItems(plantShare, dim = 1))]
   share[is.na(share)] <- 0

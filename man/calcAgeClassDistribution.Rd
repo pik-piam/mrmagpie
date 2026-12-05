@@ -32,9 +32,10 @@ as the spatial weight conserves each cell's total forest area and isolates the p
 age-structure change. GAMI's 12 twenty-year classes are mapped onto the 15 GFAD ten-year
 classes (each split 50/50 into two adjacent classes; all classes >=140 yr, i.e. GAMI
 `140-160 ... >299`, collapse into `class15`, the mature bin routed to `acx` in module 28).
-Where GAMI reports no forest but GFAD does, the GFAD age shape is retained (area-conserving).
-The GAMI ages are moved back from \code{gamiYear} to 1995, and the classes of each country with an inventory
-age structure (mrland \code{calcForestAgeInventory}) are fitted to it.
+Where GAMI reports no forest but GFAD does, the GFAD age shape is retained.
+The GAMI ages are moved back from \code{gamiYear} to 1995; stands of class15 stay there, so the classes just
+below it are empty or half filled in 1995 (class14 for \code{gamiYear = "y2010"}). The classes of each country
+with an inventory age structure (mrland \code{calcForestAgeInventory}) are fitted to it, after the step below.
 
 Forest of the 1995 land initialisation that the age map does not cover is added to \code{class15} (both
 datasets; dry woodland and sparse boreal forest outside the GFAD mask, forest cleared between 1995 and the age
